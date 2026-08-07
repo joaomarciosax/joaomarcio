@@ -1,173 +1,304 @@
 <!DOCTYPE html>
-
 <html lang="pt-br">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>João Márcio - Produtor Musical</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João Márcio — Produtor Musical</title>
+<meta name="description" content="João Márcio — Pastor de Música, Produtor Musical e Empresário. Backoffice para artistas independentes: obras, fonogramas e distribuição digital.">
+<link rel="icon" href="img/LOGO JM.jpg">
 <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: black;
-      color: white;
-    }
-    header {
-      background: url('img/IMG_0248.jpg') no-repeat top center;
-      background-size: cover;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding-left: 5%;
-    }
-    header h1 {
-      font-size: 4rem;
-      margin: 0;
-    }
-    header p {
-      font-size: 1.5rem;
-    }
-    nav {
-      position: sticky;
-      top: 0;
-      background: #111;
-      padding: 10px;
-      text-align: center;
-      z-index: 999;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 15px;
-      font-weight: bold;
-    }
-    section {
-      max-width: 900px;
-      margin: 20px auto;
-      padding: 30px 20px;
-    }
-    .carousel {
-      display: flex;
-      overflow-x: auto;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .carousel img {
-      height: 180px;
-      border-radius: 10px;
-    }
-    .social-buttons {
-      text-align: center;
-      margin-top: 60px;
-    }
-    .social-buttons a {
-      display: inline-block;
-      margin: 10px;
-      padding: 12px 24px;
-      background: #333;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-    footer {
-      background: #111;
-      padding: 40px 20px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-  </style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-alt:#141414;
+    --ink:#f5f5f0;
+    --ink-dim:#a8a8a0;
+    --accent:#c9a227;
+    --line:#262626;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-weight:700;letter-spacing:-0.01em;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:999;
+    display:flex;justify-content:center;gap:clamp(12px,3.5vw,28px);
+    background:rgba(10,10,10,0.6);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    padding:12px;
+  }
+  nav a{
+    text-decoration:none;color:var(--ink-dim);
+    font-size:0.78rem;font-weight:500;letter-spacing:0.04em;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--accent);}
+
+  /* HERO */
+  header.hero{
+    position:relative;
+    min-height:92vh;
+    background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.75) 100%),
+               url('img/IMG_0248.jpg') center 20%/cover no-repeat;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:8vh 6vw;
+  }
+  header.hero h1{
+    font-size:clamp(2.5rem,7vw,4.5rem);
+    margin:0 0 6px;
+  }
+  header.hero p{
+    font-size:clamp(1rem,2.5vw,1.4rem);
+    color:var(--ink-dim);
+    margin:0 0 28px;
+  }
+  .social-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .social-row a{
+    padding:10px 20px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;
+    font-size:0.85rem;font-weight:600;
+    text-decoration:none;
+    transition:.2s;
+  }
+  .social-row a:hover{background:var(--accent);border-color:var(--accent);color:#0a0a0a;}
+
+  /* SECTIONS */
+  section{
+    max-width:880px;
+    margin:0 auto;
+    padding:clamp(50px,8vw,90px) 6vw;
+  }
+  section h2{
+    font-size:0.85rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:24px;
+  }
+  #bio p{color:var(--ink-dim);margin:0 0 16px;}
+  #bio blockquote{
+    border-left:3px solid var(--accent);
+    margin:28px 0;padding:4px 0 4px 20px;
+    font-style:italic;color:var(--ink);
+    font-size:1.1rem;
+  }
+  #bio .formacao{
+    margin-top:28px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--ink-dim);font-size:0.95rem;
+  }
+  #bio .formacao strong{color:var(--ink);}
+
+  /* OFFICE */
+  #office{background:var(--bg-alt);max-width:100%;}
+  #office .inner{max-width:880px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;}
+  #office ul{list-style:none;margin:0;padding:0;color:var(--ink-dim);}
+  #office li{padding:8px 0;border-bottom:1px dashed var(--line);}
+  #office .warn{color:var(--accent);font-weight:600;margin-top:16px;display:block;}
+  #office img{border-radius:var(--radius);}
+  .cta-btn{
+    display:inline-block;margin-top:28px;
+    background:var(--accent);color:#0a0a0a;
+    padding:16px 32px;border-radius:999px;
+    font-weight:700;font-size:1rem;text-decoration:none;
+    transition:opacity .2s, transform .2s;
+  }
+  .cta-btn:hover{opacity:.88;transform:translateY(-1px);}
+  @media (max-width:720px){
+    #office .inner{grid-template-columns:1fr;}
+  }
+
+  /* GALLERY */
+  #galeria .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:10px;
+  }
+  #galeria img{
+    width:100%;height:170px;object-fit:cover;border-radius:10px;
+    cursor:pointer;transition:transform .25s, opacity .25s;
+  }
+  #galeria img:hover{transform:scale(1.03);opacity:.9;}
+
+  /* LIGHTBOX */
+  #lightbox{
+    position:fixed;inset:0;background:rgba(0,0,0,.92);
+    display:none;align-items:center;justify-content:center;
+    z-index:1000;padding:20px;
+  }
+  #lightbox.open{display:flex;}
+  #lightbox img{max-width:min(900px,92vw);max-height:88vh;border-radius:8px;}
+  #lightbox span{
+    position:absolute;top:20px;right:28px;font-size:2rem;color:#fff;cursor:pointer;
+  }
+
+  /* CONTATO */
+  #contato{background:var(--bg-alt);max-width:100%;}
+  #contato .inner{max-width:640px;margin:0 auto;}
+  form{display:grid;gap:16px;margin-bottom:32px;}
+  label{font-size:0.8rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;display:block;}
+  input,textarea{
+    width:100%;background:var(--bg);border:1px solid var(--line);
+    border-radius:8px;padding:12px 14px;color:var(--ink);
+    font-family:inherit;font-size:1rem;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);}
+  button{
+    justify-self:start;
+    background:var(--accent);color:#0a0a0a;border:none;
+    padding:13px 28px;border-radius:999px;font-weight:700;
+    font-size:0.95rem;cursor:pointer;transition:opacity .2s;
+  }
+  button:hover{opacity:.85;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 20px;text-align:center;
+    color:var(--ink-dim);font-size:0.85rem;
+  }
+</style>
 </head>
 <body>
-<header>
-<img alt="Logo JM" src="img/LOGO JM.jpg" style="position:absolute;top:20px;right:20px;height:50px;"/>
-<h1>João Márcio</h1>
-<p>Produtor Musical</p>
-</header>
-<section class="social-buttons" style="text-align:center;margin-top:-30px;">
-<a href="https://www.instagram.com/joaomarcio.jm/" target="_blank">Instagram</a>
-<a href="https://open.spotify.com/intl-pt/artist/5CXsuiTk9p01fhz3qYvLe4?si=sD3dEUpRQx2yZhGcYTf58Q" target="_blank">Spotify</a>
-<a href="https://wa.me/5531993063266" target="_blank">WhatsApp</a>
-</section>
-<nav style="position:absolute;top:20px;left:20px;background:#000000aa;padding:10px;border-radius:8px;">
-<a href="#bio">BIO</a>
-<a href="#office">JM OFFICE</a>
-<a href="#agenda">AGENDA</a>
-<a href="#contato">CONTATO</a>
+
+<nav>
+  <a href="#bio">Bio</a>
+  <a href="#office">JM Operações Artísticas</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#contato">Contato</a>
 </nav>
+
+<header class="hero" id="topo">
+  <h1>João Márcio</h1>
+  <p>Produtor Musical</p>
+  <div class="social-row">
+    <a href="https://www.instagram.com/joaomarcio.jm/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://open.spotify.com/intl-pt/artist/5CXsuiTk9p01fhz3qYvLe4?si=sD3dEUpRQx2yZhGcYTf58Q" target="_blank" rel="noopener">Spotify</a>
+    <a href="https://wa.me/5531993063266" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
 <section id="bio">
-<h2>BIO</h2>
-<p>Pastor de Música da Power Church, Produtor Musical e Empresário. Já produziu mais de 500 trabalhos entre CDs, EPs, Singles, Jingles.</p>
-<p>Atua como Produtor Musical e consultoria artística no MIX 360 em Belo Horizonte. Seu escritório de Backoffice para artistas cuida toda documentação e distribuição dos fonogramas, abastecendo o mercado com bons produtos diariamente.</p>
-<p>Já trabalhou com alguns artistas brasileiros e, por um tempo, acompanhou o pastor e cantor David Quinlan como tecladista, acompanhou a cantora Arianne na turnê “Como Cantavam Nossos Pais” pela Sony, como free-lancer acompanhou André Valadão, Eli Soares, Marcus Sales, e muitos outros, além de produções e projetos de vários artistas independentes.</p>
-<p>Hoje, se dedica em cuidar por completo da carreira da sua esposa Joyce Basso e da Power Music.</p>
-<p>“Estar no altar com a minha família, cumprindo o propósito de Deus e levando isso ao maior número de pessoas. Essa é minha maior realização.”</p>
-<p><strong>Formação acadêmica:</strong><br/>Licenciatura em Música pela Unimes<br/>Graduado em Processos Gerenciais<br/>Especializações: Pro Tools, Produção Musical, Mixagem, Música e Tecnologia.</p>
+  <h2>Bio</h2>
+  <p>Pastor de Música da Power Church, Produtor Musical e Empresário. Já produziu mais de 500 trabalhos entre CDs, EPs, Singles e Jingles.</p>
+  <p>Atua como Produtor Musical e consultoria artística no MIX 360, em Belo Horizonte. Seu escritório de backoffice para artistas cuida de toda a documentação e distribuição dos fonogramas, abastecendo o mercado com bons produtos diariamente.</p>
+  <p>Já trabalhou com diversos artistas brasileiros: acompanhou o pastor e cantor David Quinlan como tecladista, a cantora Arianne na turnê "Como Cantavam Nossos Pais" pela Sony, e como freelancer acompanhou André Valadão, Eli Soares, Marcus Sales, entre outros — além de produções e projetos de vários artistas independentes.</p>
+  <p>Hoje se dedica por completo a cuidar da carreira da sua esposa, Joyce Basso, e da Power Music.</p>
+  <blockquote>"Estar no altar com a minha família, cumprindo o propósito de Deus e levando isso ao maior número de pessoas. Essa é minha maior realização."</blockquote>
+  <div class="formacao">
+    <strong>Formação acadêmica</strong><br>
+    Licenciatura em Música pela Unimes<br>
+    Graduado em Processos Gerenciais<br>
+    Especializações: Pro Tools, Produção Musical, Mixagem, Música e Tecnologia.
+  </div>
 </section>
+
 <section id="office">
-<h2>JM OFFICE</h2>
-<p><strong>Soluções para artistas independentes:</strong><br/>
-OBRAS, FONOGRAMAS, Distribuição Digital e Consultoria em geral.<br/><br/>
-*Operacional / Suporte total / Transparência<br/>
-*Sub-conta e painel de controle (dashboard)<br/>
-*Controle <strong>total do artista</strong> 📊<br/>
-*Suporte Spotify for Artist 🛟<br/>
-*Aplicação de Shared 🤝<br/>
-*Envio do pitching 🚀<br/>
-<strong>⚠️ Não retemos nenhum percentual de royalties.</strong><br/>
-👍 Tudo pelo painel de distribuição do próprio artista.
-  </p>
-<img alt="JM Office" src="img/Foto Jm Office.jpg" style="width:100%;margin-top:20px;border-radius:10px;"/>
+  <div class="inner">
+    <div>
+      <h2>JM Operações Artísticas</h2>
+      <p style="color:var(--ink-dim);margin-top:-10px;">Soluções para artistas independentes: obras, fonogramas, distribuição digital e consultoria em geral.</p>
+      <ul>
+        <li>Operacional / suporte total / transparência</li>
+        <li>Sub-conta e painel de controle (dashboard)</li>
+        <li>Controle total do artista</li>
+        <li>Suporte Spotify for Artists</li>
+        <li>Aplicação de shared</li>
+        <li>Envio de pitching</li>
+        <li>Tudo pelo painel de distribuição do próprio artista</li>
+      </ul>
+      <span class="warn">⚠️ Não retemos nenhum percentual de royalties.</span>
+      <br>
+      <a class="cta-btn" href="https://producaojm.com.br" target="_blank" rel="noopener">Conheça a JM Operações Artísticas →</a>
+    </div>
+    <img src="img/Foto Jm Office.jpg" alt="JM Office">
+  </div>
 </section>
-<!-- Para editar a agenda, basta substituir os dados da tabela abaixo (Local / Data / Evento) -->
-<section id="agenda">
-<h2>AGENDA</h2>
-<iframe src="agenda_resultado.html" style="width:100%;height:300px;border:none;"></iframe>
-</section>
-<section id="contato">
-<h2>CONTATO</h2>
-<form action="https://formsubmit.co/jmarciocontato@gmail.com" method="POST">
-<input name="_next" type="hidden" value="https://joaomarcio.com.br/obrigado.html"/>
-<input name="name" placeholder="Seu nome" required="" type="text"/><br/><br/>
-<input name="email" placeholder="Seu e-mail" required="" type="email"/><br/><br/>
-<input name="phone" placeholder="Seu telefone" type="tel"/><br/><br/>
-<textarea name="message" placeholder="Escreva sua mensagem..." required="" rows="5"></textarea><br/><br/>
-<button type="submit">Enviar</button>
-</form>
-<img alt="Contato" src="img/Foto Jm3.jpg" style="width:100%;margin-top:20px;border-radius:10px;"/>
-</section>
-<section class="social-buttons">
-<a href="https://www.instagram.com/joaomarcio.jm/" target="_blank">Instagram</a>
-<a href="https://open.spotify.com/intl-pt/artist/5CXsuiTk9p01fhz3qYvLe4?si=sD3dEUpRQx2yZhGcYTf58Q" target="_blank">Spotify</a>
-<a href="https://wa.me/5531993063266" target="_blank">WhatsApp</a>
-</section>
+
 <section id="galeria">
-<h2>Galeria</h2>
-<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:1100px;margin:auto;">
-<a href="img/Foto%20JB1.jpg" target="_blank"><img alt="Foto JB1" class="gallery-img" src="img/Foto%20JB1.jpg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-<a href="img/Foto%20dq2.jpg" target="_blank"><img alt="Foto dq2" class="gallery-img" src="img/Foto%20dq2.jpg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-<a href="img/Foto%20Jm%20Rec.jpg" target="_blank"><img alt="Foto Jm Rec" class="gallery-img" src="img/Foto%20Jm%20Rec.jpg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-<a href="img/Foto%20Jm6.jpeg" target="_blank"><img alt="Foto Jm6" class="gallery-img" src="img/Foto%20Jm6.jpeg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-<a href="img/Foto%20Show.jpg" target="_blank"><img alt="Foto Show" class="gallery-img" src="img/Foto%20Show.jpg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-<a href="img/Foto%20JM%20SENA.jpeg" target="_blank"><img alt="Foto JM SENA" class="gallery-img" src="img/Foto%20JM%20SENA.jpeg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-<a href="img/Foto%20JM%20KEY%20VM.jpg" target="_blank"><img alt="Foto JM KEY VM" class="gallery-img" src="img/Foto%20JM%20KEY%20VM.jpg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-<a href="img/Foto%20JM%20FLAUTA.jpeg" target="_blank"><img alt="Foto JM FLAUTA" class="gallery-img" src="img/Foto%20JM%20FLAUTA.jpeg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-<a href="img/Foto%20JB2.jpg" target="_blank"><img alt="Foto JB2" class="gallery-img" src="img/Foto%20JB2.jpg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-<a href="img/Foto%20ari.jpeg" target="_blank"><img alt="Foto ari" class="gallery-img" src="img/Foto%20ari.jpeg" style="width:100%;height:150px;border-radius:8px;object-fit:cover;object-position:top;"/></a>
-</div>
+  <h2>Galeria</h2>
+  <div class="grid">
+    <img src="img/Foto JB1.jpg" alt="João Márcio 1" loading="lazy">
+    <img src="img/Foto dq2.jpg" alt="Com David Quinlan" loading="lazy">
+    <img src="img/Foto Jm Rec.jpg" alt="Em estúdio" loading="lazy">
+    <img src="img/Foto Jm6.jpg" alt="João Márcio 6" loading="lazy">
+    <img src="img/Foto Show.jpg" alt="Show" loading="lazy">
+    <img src="img/Foto JM SENA.jpg" alt="João Márcio Sena" loading="lazy">
+    <img src="img/Foto JM KEY VM.jpg" alt="No teclado" loading="lazy">
+    <img src="img/Foto JM FLAUTA.jpg" alt="Na flauta" loading="lazy">
+    <img src="img/Foto JB2.jpg" alt="João Márcio 2" loading="lazy">
+    <img src="img/Foto ari.jpg" alt="Com Arianne" loading="lazy">
+    <img src="img/Foto sax.jpg" alt="No saxofone" loading="lazy">
+    <img src="img/Foto mixer.jpg" alt="Na mesa de mixagem" loading="lazy">
+  </div>
 </section>
-<footer style="background:#000;padding:40px 20px;text-align:center;color:white;">
-<p style="font-size:0.8rem;color:#888;margin-top:30px;">© João Márcio - Todos os direitos reservados.</p>
+
+<section id="contato">
+  <div class="inner">
+    <h2>Contato</h2>
+    <form action="https://formsubmit.co/jmarciocontato@gmail.com" method="POST">
+      <input type="hidden" name="_next" value="https://joaomarcio.com.br/obrigado.html">
+      <input type="hidden" name="_subject" value="Novo contato pelo site João Márcio">
+      <input type="text" name="_honey" style="display:none">
+      <div>
+        <label for="name">Nome</label>
+        <input type="text" id="name" name="name" placeholder="Seu nome" required>
+      </div>
+      <div>
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="Seu e-mail" required>
+      </div>
+      <div>
+        <label for="phone">Telefone</label>
+        <input type="tel" id="phone" name="phone" placeholder="Seu telefone">
+      </div>
+      <div>
+        <label for="message">Mensagem</label>
+        <textarea id="message" name="message" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+      </div>
+      <button type="submit">Enviar</button>
+    </form>
+    <img src="img/Foto Jm3.jpg" alt="Contato" style="border-radius:var(--radius);">
+  </div>
+</section>
+
+<div id="lightbox"><span id="lightboxClose">&times;</span><img id="lightboxImg" src="" alt=""></div>
+
+<footer>
+  <div class="social-row" style="justify-content:center;margin-bottom:20px;">
+    <a href="https://www.instagram.com/joaomarcio.jm/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://open.spotify.com/intl-pt/artist/5CXsuiTk9p01fhz3qYvLe4?si=sD3dEUpRQx2yZhGcYTf58Q" target="_blank" rel="noopener">Spotify</a>
+    <a href="https://wa.me/5531993063266" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <p>© <span id="ano"></span> João Márcio — Todos os direitos reservados.</p>
 </footer>
+
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const form = document.querySelector("form");
-    form.addEventListener("submit", function(e) {
-      alert("Obrigado pelo contato! Sua mensagem foi enviada com sucesso e em breve será respondida.");
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('#galeria img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
     });
   });
+  document.getElementById('lightboxClose').addEventListener('click', ()=> lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', e=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
 </script>
+
 </body>
 </html>
